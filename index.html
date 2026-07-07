@@ -20,7 +20,6 @@
 
                 <div class="form-grid">
 
-
                     <div>
 
                         <fieldset>
@@ -123,79 +122,82 @@
 
         </div>
 
+        <div class="right-sidebar">
 
-        <div class="customization">
+            <div class="customization">
 
-            <h2>Card Customization</h2>
+                <h2>Card Customization</h2>
 
-            <div class="form-group">
+                <div class="form-group">
 
-                <label for="template">Choose Template</label>
+                    <label for="template">Choose Template</label>
 
-                <select id="template">
+                    <select id="template">
 
-                    <option value="professional">Professional</option>
+                        <option value="professional">Professional</option>
+                        <option value="modern">Modern</option>
+                        <option value="minimal">Minimal</option>
+                        <option value="dark">Dark</option>
 
-                    <option value="modern">Modern</option>
+                    </select>
 
-                    <option value="minimal">Minimal</option>
+                </div>
 
-                    <option value="dark">Dark</option>
+                <div class="form-group">
 
-                </select>
+                    <label for="color">Primary Color</label>
+
+                    <input type="color" id="color" value="#0077b6">
+
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" form="businessCardForm">
+                        Generate Card
+                    </button>
+
+                    <button type="reset" form="businessCardForm">
+                        Reset
+                    </button>
+
+                </div>
 
             </div>
 
-            <div class="form-group">
+            <section id="previewSection">
 
-                <label for="color">Primary Color</label>
+                <h2>Business Card Preview</h2>
 
-                <input type="color" id="color" value="#0077b6">
+                <div id="businessCard">
 
-            </div>
+                    <h3>Your card will appear here</h3>
 
-            <div class="button-group">
+                </div>
 
-                <button type="submit" form="businessCardForm">
-                    Generate Card
-                </button>
+                <div class="download-buttons">
 
-                <button type="reset" form="businessCardForm">
-                    Reset
-                </button>
+                    <button id="downloadPNG" type="button">
+                        Download PNG
+                    </button>
 
-            </div>
+                    <button id="downloadPDF" type="button">
+                        Download PDF
+                    </button>
+
+                </div>
+
+            </section>
 
         </div>
-
-
-        <section id="previewSection">
-
-            <h2>Business Card Preview</h2>
-
-            <div id="businessCard">
-
-                <h3>Your card will appear here</h3>
-
-            </div>
-
-            <div class="download-buttons">
-
-                <button id="downloadPNG" type="button">
-                    Download PNG
-                </button>
-
-                <button id="downloadPDF" type="button">
-                    Download PDF
-                </button>
-
-            </div>
-
-        </section>
 
     </div>
 
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script src="script.js"></script>
 

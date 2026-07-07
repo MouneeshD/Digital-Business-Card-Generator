@@ -151,14 +151,42 @@ form.addEventListener("reset", function () {
 });
 
 
-document.getElementById("downloadPNG").addEventListener("click", function () {
+document.getElementById("downloadPNG").addEventListener("click", () => {
 
-    alert("PNG download will be implemented using html2canvas.");
+    html2canvas(document.getElementById("businessCard")).then(canvas => {
+
+        const link = document.createElement("a");
+
+        link.download = `business-card ${new Date().toISOString().slice(0, 15)}.png`;
+
+        link.href = canvas.toDataURL("image/png");
+
+        link.click();
+
+    });
 
 });
 
-document.getElementById("downloadPDF").addEventListener("click", function () {
+document.getElementById("downloadPDF").addEventListener("click", () => {
 
-    alert("PDF download will be implemented using jsPDF.");
+    html2canvas(document.getElementById("businessCard"), {
+        scale: 3
+    }).then(canvas => {
+
+        const imgData = canvas.toDataURL("image/png");
+
+        const { jsPDF } = window.jspdf;
+
+        const pdf = new jsPDF();
+
+        const width = pdf.internal.pageSize.getWidth();
+
+        const height = (canvas.height * width) / canvas.width;
+
+        pdf.addImage(imgData, "PNG", 0, 0, width, height);
+
+        pdf.save(`BusinessCard ${new Date().toISOString().slice(0, 15)}.pdf`);
+
+    });
 
 });

@@ -252,3 +252,29 @@ button:hover{
     }
 
 }
+
+.main-content{
+    display:flex;
+    gap:30px;
+    align-items:flex-start;
+}
+
+.left-section{
+    width:65%;
+}
+
+.right-sidebar{
+    width:35%;
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.customization{
+    width:100%;
+}
+
+#previewSection{
+    width:100%;
+    display:none;
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Business Card Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Digital Business Card Generator</h1>
+
+    <div class="main-content">
+
+        <div class="left-section">
+
+            <form id="businessCardForm">
+
+                <div class="form-grid">
+
+
+                    <div>
+
+                        <fieldset>
+
+                            <legend>Personal Information</legend>
+
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="designation">Job Title *</label>
+                                <input type="text" id="designation" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="company">Company</label>
+                                <input type="text" id="company">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileImage">Profile Picture</label>
+                                <input type="file" id="profileImage" accept="image/*">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bio">Short Bio</label>
+                                <textarea id="bio" rows="3"></textarea>
+                            </div>
+
+                        </fieldset>
+
+                        <fieldset>
+
+                            <legend>Contact Information</legend>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="website">Website</label>
+                                <input type="url" id="website">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <textarea id="address" rows="2"></textarea>
+                            </div>
+
+                        </fieldset>
+
+                    </div>
+
+                    <div>
+
+                        <fieldset>
+
+                            <legend>Social Links</legend>
+
+                            <div class="form-group">
+                                <label for="linkedin">LinkedIn</label>
+                                <input type="url" id="linkedin">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="github">GitHub</label>
+                                <input type="url" id="github">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="instagram">Instagram</label>
+                                <input type="url" id="instagram">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="twitter">X (Twitter)</label>
+                                <input type="url" id="twitter">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="facebook">Facebook</label>
+                                <input type="url" id="facebook">
+                            </div>
+
+                        </fieldset>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="customization">
+
+            <h2>Card Customization</h2>
+
+            <div class="form-group">
+
+                <label for="template">Choose Template</label>
+
+                <select id="template">
+
+                    <option value="professional">Professional</option>
+
+                    <option value="modern">Modern</option>
+
+                    <option value="minimal">Minimal</option>
+
+                    <option value="dark">Dark</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="color">Primary Color</label>
+
+                <input type="color" id="color" value="#0077b6">
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="submit" form="businessCardForm">
+                    Generate Card
+                </button>
+
+                <button type="reset" form="businessCardForm">
+                    Reset
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <section id="previewSection">
+
+            <h2>Business Card Preview</h2>
+
+            <div id="businessCard">
+
+                <h3>Your card will appear here</h3>
+
+            </div>
+
+            <div class="download-buttons">
+
+                <button id="downloadPNG" type="button">
+                    Download PNG
+                </button>
+
+                <button id="downloadPDF" type="button">
+                    Download PDF
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

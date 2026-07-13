@@ -1,205 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Digital Business Card Generator</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 </head>
+
 <body>
 
 <div class="container">
 
-    <h1>Digital Business Card Generator</h1>
+    <header>
 
-    <div class="main-content">
+        <h1>Digital Business Card Generator</h1>
 
-        <div class="left-section">
+        <p>
+            Create beautiful digital business cards with live preview,
+            modern templates and instant download.
+        </p>
+
+    </header>
+
+    <main class="dashboard">
+
+        <!-- LEFT SIDE -->
+
+        <section class="editor-panel">
+
+            <h2>Card Information</h2>
 
             <form id="businessCardForm">
 
-                <div class="form-grid">
+                <div class="section">
 
-                    <div>
+                    <h3>Personal Details</h3>
 
-                        <fieldset>
+                    <input type="text"
+                           id="name"
+                           placeholder="Full Name">
 
-                            <legend>Personal Information</legend>
+                    <input type="text"
+                           id="designation"
+                           placeholder="Job Title">
 
-                            <div class="form-group">
-                                <label for="name">Full Name *</label>
-                                <input type="text" id="name" required>
-                            </div>
+                    <input type="text"
+                           id="company"
+                           placeholder="Company">
 
-                            <div class="form-group">
-                                <label for="designation">Job Title *</label>
-                                <input type="text" id="designation" required>
-                            </div>
+                    <textarea
+                            id="bio"
+                            rows="3"
+                            placeholder="Short Bio"></textarea>
 
-                            <div class="form-group">
-                                <label for="company">Company</label>
-                                <input type="text" id="company">
-                            </div>
+                    <input type="file"
+                           id="profileImage"
+                           accept="image/*">
 
-                            <div class="form-group">
-                                <label for="profileImage">Profile Picture</label>
-                                <input type="file" id="profileImage" accept="image/*">
-                            </div>
+                </div>
 
-                            <div class="form-group">
-                                <label for="bio">Short Bio</label>
-                                <textarea id="bio" rows="3"></textarea>
-                            </div>
+                <div class="section">
 
-                        </fieldset>
+                    <h3>Contact Details</h3>
 
-                        <fieldset>
+                    <input type="tel"
+                           id="phone"
+                           placeholder="Phone Number">
 
-                            <legend>Contact Information</legend>
+                    <input type="email"
+                           id="email"
+                           placeholder="Email">
 
-                            <div class="form-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone">
-                            </div>
+                    <input type="url"
+                           id="website"
+                           placeholder="Website">
 
-                            <div class="form-group">
-                                <label for="email">Email *</label>
-                                <input type="email" id="email" required>
-                            </div>
+                    <textarea
+                            id="address"
+                            rows="2"
+                            placeholder="Address"></textarea>
 
-                            <div class="form-group">
-                                <label for="website">Website</label>
-                                <input type="url" id="website">
-                            </div>
+                </div>
 
-                            <div class="form-group">
-                                <label for="address">Address</label>
-                                <textarea id="address" rows="2"></textarea>
-                            </div>
+                <div class="section">
 
-                        </fieldset>
+                    <h3>Social Media</h3>
 
-                    </div>
+                    <input type="url"
+                           id="linkedin"
+                           placeholder="LinkedIn">
 
-                    <div>
+                    <input type="url"
+                           id="github"
+                           placeholder="GitHub">
 
-                        <fieldset>
+                    <input type="url"
+                           id="instagram"
+                           placeholder="Instagram">
 
-                            <legend>Social Links</legend>
+                    <input type="url"
+                           id="twitter"
+                           placeholder="X / Twitter">
 
-                            <div class="form-group">
-                                <label for="linkedin">LinkedIn</label>
-                                <input type="url" id="linkedin">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="github">GitHub</label>
-                                <input type="url" id="github">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="instagram">Instagram</label>
-                                <input type="url" id="instagram">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="twitter">X (Twitter)</label>
-                                <input type="url" id="twitter">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="facebook">Facebook</label>
-                                <input type="url" id="facebook">
-                            </div>
-
-                        </fieldset>
-
-                    </div>
+                    <input type="url"
+                           id="facebook"
+                           placeholder="Facebook">
 
                 </div>
 
             </form>
 
-        </div>
+        </section>
 
-        <div class="right-sidebar">
+        <!-- CENTER -->
 
-            <div class="customization">
+        <aside class="settings-panel">
 
-                <h2>Card Customization</h2>
+            <h2>Customization</h2>
 
-                <div class="form-group">
+            <label>Card Template</label>
 
-                    <label for="template">Choose Template</label>
+            <select id="template">
 
-                    <select id="template">
+                <option value="corporate">Corporate</option>
 
-                        <option value="professional">Professional</option>
-                        <option value="modern">Modern</option>
-                        <option value="minimal">Minimal</option>
-                        <option value="dark">Dark</option>
+                <option value="modern">Modern</option>
 
-                    </select>
+                <option value="minimal">Minimal</option>
 
-                </div>
+                <option value="glass">Glassmorphism</option>
 
-                <div class="form-group">
+                <option value="developer">Developer</option>
 
-                    <label for="color">Primary Color</label>
+                <option value="dark">Dark</option>
 
-                    <input type="color" id="color" value="#0077b6">
+            </select>
 
-                </div>
+            <label>Accent Color</label>
 
-                <div class="button-group">
+            <input type="color"
+                   id="primaryColor"
+                   value="#2563EB">
 
-                    <button type="submit" form="businessCardForm">
-                        Generate Card
+            <label>Background Style</label>
+
+            <select id="backgroundStyle">
+
+                <option>Gradient</option>
+
+                <option>Solid</option>
+
+                <option>Glass</option>
+
+            </select>
+
+            <label>Border Radius</label>
+
+            <input type="range"
+                   id="radius"
+                   min="0"
+                   max="30"
+                   value="18">
+
+            <label>Font Style</label>
+
+            <select id="fontFamily">
+
+                <option>Poppins</option>
+
+                <option>Roboto</option>
+
+                <option>Montserrat</option>
+
+                <option>Inter</option>
+
+            </select>
+
+        </aside>
+
+        <!-- RIGHT -->
+
+        <section class="preview-panel">
+
+            <div class="preview-header">
+
+                <h2>Live Preview</h2>
+
+                <div class="preview-buttons">
+
+                    <button id="downloadPNG">
+
+                        <i class="fa-solid fa-image"></i>
+
+                        PNG
+
                     </button>
 
-                    <button type="reset" form="businessCardForm">
-                        Reset
+                    <button id="downloadPDF">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        PDF
+
                     </button>
 
                 </div>
 
             </div>
 
-            <section id="previewSection">
+            <div id="businessCard">
 
-                <h2>Business Card Preview</h2>
+                <div class="card-top">
 
-                <div id="businessCard">
+                    <img id="previewImage"
+                         src="https://via.placeholder.com/120"
+                         alt="Profile">
 
-                    <h3>Your card will appear here</h3>
+                    <div>
+
+                        <h2 id="previewName">
+                            Your Name
+                        </h2>
+
+                        <h4 id="previewDesignation">
+                            Job Title
+                        </h4>
+
+                        <p id="previewCompany">
+                            Company Name
+                        </p>
+
+                    </div>
 
                 </div>
 
-                <div class="download-buttons">
+                <hr>
 
-                    <button id="downloadPNG" type="button">
-                        Download PNG
-                    </button>
+                <div class="card-middle">
 
-                    <button id="downloadPDF" type="button">
-                        Download PDF
-                    </button>
+                    <p id="previewPhone">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        Phone Number
+
+                    </p>
+
+                    <p id="previewEmail">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        Email
+
+                    </p>
+
+                    <p id="previewWebsite">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        Website
+
+                    </p>
+
+                    <p id="previewAddress">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Address
+
+                    </p>
 
                 </div>
 
-            </section>
+                <div class="social-icons">
 
-        </div>
+                    <a id="linkedinIcon">
 
-    </div>
+                        <i class="fab fa-linkedin"></i>
+
+                    </a>
+
+                    <a id="githubIcon">
+
+                        <i class="fab fa-github"></i>
+
+                    </a>
+
+                    <a id="instagramIcon">
+
+                        <i class="fab fa-instagram"></i>
+
+                    </a>
+
+                    <a id="twitterIcon">
+
+                        <i class="fab fa-x-twitter"></i>
+
+                    </a>
+
+                    <a id="facebookIcon">
+
+                        <i class="fab fa-facebook"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="qr-section">
+
+                    <img id="qrCode"
+                         src="images/qr-placeholder.png"
+                         alt="QR Code">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
 
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
 <script src="script.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Roboto:wght@300;400;700&family=Montserrat:wght@300;400;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
 
 </body>
 </html>

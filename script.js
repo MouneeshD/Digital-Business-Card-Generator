@@ -1,165 +1,520 @@
+// =========================
+// FORM ELEMENTS
+// =========================
 
 const form = document.getElementById("businessCardForm");
-const businessCard = document.getElementById("businessCard");
-const previewSection = document.getElementById("previewSection");
 
+const nameInput = document.getElementById("name");
+const designationInput = document.getElementById("designation");
+const companyInput = document.getElementById("company");
+const bioInput = document.getElementById("bio");
 
-form.addEventListener("submit", function (e) {
+const phoneInput = document.getElementById("phone");
+const emailInput = document.getElementById("email");
+const websiteInput = document.getElementById("website");
+const addressInput = document.getElementById("address");
 
-    e.preventDefault();
+const linkedinInput = document.getElementById("linkedin");
+const githubInput = document.getElementById("github");
+const instagramInput = document.getElementById("instagram");
+const twitterInput = document.getElementById("twitter");
+const facebookInput = document.getElementById("facebook");
 
-    // Show Preview
-    previewSection.style.display = "block";
+const imageInput = document.getElementById("profileImage");
 
-    // Get Form Values
-    const name = document.getElementById("name").value;
-    const designation = document.getElementById("designation").value;
-    const company = document.getElementById("company").value;
-    const bio = document.getElementById("bio").value;
+// =========================
+// PREVIEW ELEMENTS
+// =========================
 
-    const phone = document.getElementById("phone").value;
-    const email = document.getElementById("email").value;
-    const website = document.getElementById("website").value;
-    const address = document.getElementById("address").value;
+const previewName = document.getElementById("previewName");
+const previewDesignation = document.getElementById("previewDesignation");
+const previewCompany = document.getElementById("previewCompany");
 
-    const linkedin = document.getElementById("linkedin").value;
-    const github = document.getElementById("github").value;
-    const instagram = document.getElementById("instagram").value;
-    const twitter = document.getElementById("twitter").value;
-    const facebook = document.getElementById("facebook").value;
+const previewPhone = document.getElementById("previewPhone");
+const previewEmail = document.getElementById("previewEmail");
+const previewWebsite = document.getElementById("previewWebsite");
+const previewAddress = document.getElementById("previewAddress");
 
-    const template = document.getElementById("template").value;
-    const color = document.getElementById("color").value;
+const previewImage = document.getElementById("previewImage");
 
-    // Profile Image
-    const imageInput = document.getElementById("profileImage");
+const linkedinIcon = document.getElementById("linkedinIcon");
+const githubIcon = document.getElementById("githubIcon");
+const instagramIcon = document.getElementById("instagramIcon");
+const twitterIcon = document.getElementById("twitterIcon");
+const facebookIcon = document.getElementById("facebookIcon");
 
-    let image = "";
+// =========================
+// UPDATE TEXT
+// =========================
 
-    if (imageInput.files.length > 0) {
-        image = URL.createObjectURL(imageInput.files[0]);
+function updateText(element, value, defaultText = "") {
+
+    if (value.trim() === "") {
+
+        element.style.display = "none";
+
     } else {
-        image = "https://via.placeholder.com/100";
+
+        element.style.display = "flex";
+
+        element.innerHTML = element.innerHTML.includes("<i")
+            ? element.innerHTML.split("</i>")[0] + "</i> " + value
+            : value;
+
     }
 
-    // Generate Card HTML
+}
 
-    businessCard.innerHTML = `
-    
-        <img src="${image}" alt="Profile">
+// =========================
+// LIVE PREVIEW
+// =========================
 
-        <h2>${name}</h2>
+function updatePreview() {
 
-        <h4>${designation}</h4>
+    previewName.textContent =
+        nameInput.value || "Your Name";
 
-        <p><strong>${company}</strong></p>
+    previewDesignation.textContent =
+        designationInput.value || "Job Title";
 
-        <p>${bio}</p>
+    previewCompany.textContent =
+        companyInput.value || "Company";
 
-        <hr style="width:100%;margin:12px 0;">
+    updateText(previewPhone,
+        phoneInput.value);
 
-        <p>${phone}</p>
+    updateText(previewEmail,
+        emailInput.value);
 
-        <p>${email}</p>
+    updateText(previewWebsite,
+        websiteInput.value);
 
-        <p>${website}</p>
+    updateText(previewAddress,
+        addressInput.value);
 
-        <p>${address}</p>
+    updateSocial(
+        linkedinIcon,
+        linkedinInput.value
+    );
 
-        <hr style="width:100%;margin:12px 0;">
+    updateSocial(
+        githubIcon,
+        githubInput.value
+    );
 
-        <p>LinkedIn</p>
-        <p>${linkedin}</p>
+    updateSocial(
+        instagramIcon,
+        instagramInput.value
+    );
 
-        <p>GitHub</p>
-        <p>${github}</p>
+    updateSocial(
+        twitterIcon,
+        twitterInput.value
+    );
 
-        <p>Instagram</p>
-        <p>${instagram}</p>
+    updateSocial(
+        facebookIcon,
+        facebookInput.value
+    );
 
-        <p>X</p>
-        <p>${twitter}</p>
+    animateCard();
 
-        <p>Facebook</p>
-        <p>${facebook}</p>
+}
 
-    `;
+// =========================
+// SOCIAL LINKS
+// =========================
 
+function updateSocial(icon, url) {
 
-    businessCard.style.background = "";
-    businessCard.style.color = "";
-    businessCard.style.border = "";
+    if (url.trim() === "") {
 
+        icon.style.display = "none";
 
-    switch (template) {
+    }
 
-        case "professional":
+    else {
 
-            businessCard.style.background = color;
-            businessCard.style.color = "white";
+        icon.style.display = "flex";
 
-            break;
+        icon.href = url;
 
-        case "modern":
+        icon.target = "_blank";
 
-            businessCard.style.background =
-                `linear-gradient(135deg, ${color}, #00c6ff)`;
+    }
 
-            businessCard.style.color = "white";
+}
 
-            break;
+// =========================
+// IMAGE UPLOAD
+// =========================
 
-        case "minimal":
+imageInput.addEventListener("change", function () {
 
-            businessCard.style.background = "#ffffff";
-            businessCard.style.color = "#333";
-            businessCard.style.border = `3px solid ${color}`;
+    const file = this.files[0];
 
-            break;
+    if (!file) return;
 
-        case "dark":
+    const reader = new FileReader();
 
-            businessCard.style.background = "#222";
-            businessCard.style.color = color;
+    reader.onload = function (e) {
 
-            break;
+        previewImage.src = e.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+// =========================
+// ANIMATION
+// =========================
+
+function animateCard() {
+
+    const card =
+        document.getElementById("businessCard");
+
+    card.classList.remove("fade");
+
+    void card.offsetWidth;
+
+    card.classList.add("fade");
+
+}
+
+// =========================
+// EVENT LISTENERS
+// =========================
+
+const inputs = form.querySelectorAll(
+    "input, textarea"
+);
+
+inputs.forEach(input => {
+
+    input.addEventListener(
+        "input",
+        updatePreview
+    );
+
+});
+
+// =========================
+// INITIAL LOAD
+// =========================
+
+updatePreview();
+
+// =========================
+// CUSTOMIZATION CONTROLS
+// =========================
+
+const template = document.getElementById("template");
+const primaryColor = document.getElementById("primaryColor");
+const backgroundStyle = document.getElementById("backgroundStyle");
+const radius = document.getElementById("radius");
+const fontFamily = document.getElementById("fontFamily");
+
+const businessCard = document.getElementById("businessCard");
+
+// =========================
+// TEMPLATE CHANGE
+// =========================
+
+template.addEventListener("change", () => {
+
+    businessCard.classList.remove(
+        "corporate",
+        "modern",
+        "minimal",
+        "glass",
+        "developer",
+        "dark"
+    );
+
+    businessCard.classList.add(template.value);
+
+    animateTemplate();
+
+});
+
+// =========================
+// PRIMARY COLOR
+// =========================
+
+primaryColor.addEventListener("input", () => {
+
+    const color = primaryColor.value;
+
+    businessCard.style.setProperty(
+        "--primary",
+        color
+    );
+
+    document.querySelectorAll(".card-top")
+        .forEach(card => {
+
+            card.style.background = color;
+
+        });
+
+    document.querySelectorAll(".social-icons a")
+        .forEach(icon => {
+
+            icon.style.background = color;
+
+        });
+
+});
+
+// =========================
+// BORDER RADIUS
+// =========================
+
+radius.addEventListener("input", () => {
+
+    businessCard.style.borderRadius =
+        radius.value + "px";
+
+});
+
+// =========================
+// FONT FAMILY
+// =========================
+
+fontFamily.addEventListener("change", () => {
+
+    businessCard.style.fontFamily =
+        `'${fontFamily.value}', sans-serif`;
+
+});
+
+// =========================
+// BACKGROUND STYLE
+// =========================
+
+backgroundStyle.addEventListener("change", () => {
+
+    const style = backgroundStyle.value;
+
+    const top = businessCard.querySelector(".card-top");
+
+    if(style === "Gradient"){
+
+        top.style.background =
+        `linear-gradient(135deg,
+        ${primaryColor.value},
+        #0EA5E9)`;
+
+    }
+
+    else if(style === "Solid"){
+
+        top.style.background =
+        primaryColor.value;
+
+    }
+
+    else{
+
+        top.style.background =
+        "rgba(255,255,255,.25)";
+
+        top.style.backdropFilter =
+        "blur(18px)";
+
     }
 
 });
 
+// =========================
+// TEMPLATE ANIMATION
+// =========================
 
-form.addEventListener("reset", function () {
+function animateTemplate(){
 
-    setTimeout(() => {
+    businessCard.classList.remove("template-change");
 
-        previewSection.style.display = "none";
+    void businessCard.offsetWidth;
 
-        businessCard.innerHTML = `
-        
-            <h3>Your card will appear here</h3>
+    businessCard.classList.add("template-change");
 
-        `;
+}
 
-        businessCard.style.background =
-            "linear-gradient(135deg,#0077b6,#00b4d8)";
+// =========================
+// INITIAL SETTINGS
+// =========================
 
-        businessCard.style.color = "white";
-        businessCard.style.border = "none";
+businessCard.classList.add("corporate");
 
-    }, 100);
+businessCard.style.borderRadius =
+radius.value + "px";
+
+businessCard.style.fontFamily =
+fontFamily.value;
+
+document.querySelector(".card-top").style.background =
+`linear-gradient(135deg,
+${primaryColor.value},
+#0EA5E9)`;
+
+// =========================
+// DOWNLOAD BUTTONS
+// =========================
+
+const downloadPNG = document.getElementById("downloadPNG");
+const downloadPDF = document.getElementById("downloadPDF");
+const qrCode = document.getElementById("qrCode");
+
+// =========================
+// GENERATE QR CODE
+// =========================
+
+function generateQRCode() {
+
+    let url = websiteInput.value.trim();
+
+    if (url === "") {
+
+        url = emailInput.value.trim() !== ""
+            ? "mailto:" + emailInput.value.trim()
+            : "https://example.com";
+
+    }
+
+    qrCode.src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="
+        + encodeURIComponent(url);
+
+}
+
+// =========================
+// UPDATE QR AUTOMATICALLY
+// =========================
+
+websiteInput.addEventListener("input", generateQRCode);
+
+emailInput.addEventListener("input", generateQRCode);
+
+generateQRCode();
+
+// =========================
+// SAVE DATA
+// =========================
+
+function saveCard() {
+
+    const data = {
+
+        name: nameInput.value,
+        designation: designationInput.value,
+        company: companyInput.value,
+        bio: bioInput.value,
+
+        phone: phoneInput.value,
+        email: emailInput.value,
+        website: websiteInput.value,
+        address: addressInput.value,
+
+        linkedin: linkedinInput.value,
+        github: githubInput.value,
+        instagram: instagramInput.value,
+        twitter: twitterInput.value,
+        facebook: facebookInput.value,
+
+        template: template.value,
+        color: primaryColor.value,
+        radius: radius.value,
+        background: backgroundStyle.value,
+        font: fontFamily.value
+
+    };
+
+    localStorage.setItem(
+        "businessCard",
+        JSON.stringify(data)
+    );
+
+}
+
+// =========================
+// LOAD DATA
+// =========================
+
+function loadCard() {
+
+    const data =
+        JSON.parse(localStorage.getItem("businessCard"));
+
+    if (!data) return;
+
+    nameInput.value = data.name;
+    designationInput.value = data.designation;
+    companyInput.value = data.company;
+    bioInput.value = data.bio;
+
+    phoneInput.value = data.phone;
+    emailInput.value = data.email;
+    websiteInput.value = data.website;
+    addressInput.value = data.address;
+
+    linkedinInput.value = data.linkedin;
+    githubInput.value = data.github;
+    instagramInput.value = data.instagram;
+    twitterInput.value = data.twitter;
+    facebookInput.value = data.facebook;
+
+    template.value = data.template;
+    primaryColor.value = data.color;
+    radius.value = data.radius;
+    backgroundStyle.value = data.background;
+    fontFamily.value = data.font;
+
+    updatePreview();
+
+    template.dispatchEvent(new Event("change"));
+    primaryColor.dispatchEvent(new Event("input"));
+    radius.dispatchEvent(new Event("input"));
+    backgroundStyle.dispatchEvent(new Event("change"));
+    fontFamily.dispatchEvent(new Event("change"));
+
+    generateQRCode();
+
+}
+
+// =========================
+// AUTO SAVE
+// =========================
+
+form.querySelectorAll("input, textarea, select")
+.forEach(input=>{
+
+    input.addEventListener("input",saveCard);
+    input.addEventListener("change",saveCard);
 
 });
 
+// =========================
+// DOWNLOAD PNG
+// =========================
 
-document.getElementById("downloadPNG").addEventListener("click", () => {
+downloadPNG.addEventListener("click",()=>{
 
-    html2canvas(document.getElementById("businessCard")).then(canvas => {
+    html2canvas(businessCard,{
 
-        const link = document.createElement("a");
+        scale:3,
+        backgroundColor:null,
+        useCORS:true
 
-        link.download = `business-card ${new Date().toISOString().slice(0, 15)}.png`;
+    }).then(canvas=>{
 
-        link.href = canvas.toDataURL("image/png");
+        const link=document.createElement("a");
+
+        link.download="BusinessCard.png";
+
+        link.href=canvas.toDataURL("image/png");
 
         link.click();
 
@@ -167,26 +522,82 @@ document.getElementById("downloadPNG").addEventListener("click", () => {
 
 });
 
-document.getElementById("downloadPDF").addEventListener("click", () => {
+// =========================
+// DOWNLOAD PDF
+// =========================
 
-    html2canvas(document.getElementById("businessCard"), {
-        scale: 3
-    }).then(canvas => {
+downloadPDF.addEventListener("click",()=>{
 
-        const imgData = canvas.toDataURL("image/png");
+    html2canvas(businessCard,{
 
-        const { jsPDF } = window.jspdf;
+        scale:3,
+        backgroundColor:null,
+        useCORS:true
 
-        const pdf = new jsPDF();
+    }).then(canvas=>{
 
-        const width = pdf.internal.pageSize.getWidth();
+        const img=canvas.toDataURL("image/png");
 
-        const height = (canvas.height * width) / canvas.width;
+        const pdf=new jspdf.jsPDF(
 
-        pdf.addImage(imgData, "PNG", 0, 0, width, height);
+            "portrait",
+            "mm",
+            "a4"
 
-        pdf.save(`BusinessCard ${new Date().toISOString().slice(0, 15)}.pdf`);
+        );
+
+        const pageWidth=190;
+
+        const pageHeight=
+        canvas.height*pageWidth/canvas.width;
+
+        pdf.addImage(
+
+            img,
+
+            "PNG",
+
+            10,
+
+            10,
+
+            pageWidth,
+
+            pageHeight
+
+        );
+
+        pdf.save("BusinessCard.pdf");
 
     });
 
 });
+
+// =========================
+// RESET
+// =========================
+
+form.addEventListener("reset",()=>{
+
+    setTimeout(()=>{
+
+        localStorage.removeItem("businessCard");
+
+        previewImage.src=
+        "https://via.placeholder.com/120";
+
+        updatePreview();
+
+        generateQRCode();
+
+    },100);
+
+});
+
+// =========================
+// INITIALIZE
+// =========================
+
+loadCard();
+
+generateQRCode();
